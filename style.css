@@ -1,0 +1,128 @@
+:root {
+  --ink: #1c1c1e;
+  --bg: #f5f3ee;
+  --card: #ffffff;
+  --primary: #3454a5;
+  --primary-dark: #253c7a;
+  --line: #e2e0d8;
+  --muted: #74716a;
+  --error-bg: #fdecea;
+  --error-text: #b3261e;
+  --success-bg: #e8f5e9;
+  --success-text: #1e6b30;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 36px 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.card .lead {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus { border-color: var(--primary); }
+
+button.primary {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.15s ease;
+}
+
+button.primary:hover { background: var(--primary-dark); }
+
+.alt-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.alt-link a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.alt-link a:hover { text-decoration: underline; }
+
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.alert-error { background: var(--error-bg); color: var(--error-text); }
+.alert-success { background: var(--success-bg); color: var(--success-text); }
+
+.dashboard-card {
+  text-align: center;
+}
+
+.dashboard-card .welcome {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.logout-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--error-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.logout-link:hover { text-decoration: underline; }
