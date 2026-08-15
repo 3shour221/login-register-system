@@ -1,0 +1,7 @@
+# Local Netlify folder
+.netlify
+
+# Installed dependencies and generated output
+node_modules
+dist
+deno.lock
