@@ -1,59 +1,28 @@
-# Login / Register System (PHP + MySQL)
+# تطبيق تسجيل الدخول على Netlify
 
-A simple, secure authentication system: register, log in, log out, and a
-protected dashboard page.
+واجهة عربية للتسجيل والدخول ولوحة حساب محمية باستخدام Netlify Identity.
 
-## Features
+## التشغيل المحلي
 
-- Register with name, email, and password
-- Passwords hashed with `password_hash()` (bcrypt) — never stored in plain text
-- Login with `password_verify()` against the stored hash
-- Session-based authentication (`$_SESSION`)
-- Protected dashboard route that redirects logged-out users to `login.php`
-- Server-side validation (matching passwords, min length, valid email, duplicate email check)
-- All DB queries use PDO **prepared statements** to prevent SQL injection
-- All output escaped with `htmlspecialchars()` to prevent XSS
+شغّل المشروع من خلال Netlify CLI حتى تتوفر خدمة Identity محليًا:
 
-## Tech
+```bash
+/opt/buildhome/node-deps/node_modules/.bin/netlify dev --port 8889
+```
 
-- PHP 8+ (PDO for database access)
-- MySQL / MariaDB
-- No frameworks — plain PHP, to clearly show the fundamentals
+ثم افتح `http://localhost:8889`.
 
-## Setup (using XAMPP / MAMP / any local PHP+MySQL stack)
+## النشر
 
-1. Start Apache and MySQL.
-2. Import the schema:
-   ```
-   mysql -u root -p < schema.sql
-   ```
-   (or open `schema.sql` in phpMyAdmin and run it)
-3. Open `config.php` and update `$DB_USER` / `$DB_PASS` if your MySQL setup
-   isn't the XAMPP default (`root` / empty password).
-4. Copy this folder into your server's web root (e.g. `htdocs/login-register-system`).
-5. Visit `http://localhost/login-register-system/register.php` in your browser.
+إعدادات البناء موجودة في `netlify.toml`. ينفّذ Netlify الأمر `npm run build` وينشر مجلد `dist` تلقائيًا.
 
-## File overview
+إن كان تأكيد البريد مفعّلًا، يحتاج المستخدم إلى فتح رسالة التأكيد قبل تسجيل الدخول. يمكن تغيير إعداد التسجيل والتأكيد من إعدادات Identity في لوحة Netlify.
 
-| File | Purpose |
-|---|---|
-| `config.php` | Database connection (PDO) + starts the session |
-| `schema.sql` | Creates the database and `users` table |
-| `register.php` | Registration form + handles new account creation |
-| `login.php` | Login form + verifies credentials |
-| `dashboard.php` | Protected page, only reachable when logged in |
-| `logout.php` | Destroys the session and redirects to login |
-| `style.css` | Shared styling for all pages |
+## الملفات الأساسية
 
-## What this project demonstrates
+- `index.html`: هيكل الواجهة.
+- `src/main.js`: التسجيل والدخول والخروج وحماية لوحة الحساب.
+- `style.css`: التصميم المتجاوب.
+- `netlify.toml`: إعدادات البناء والنشر.
 
-- Secure password storage and verification
-- Session management and route protection
-- Defending against SQL injection (prepared statements) and XSS (output escaping)
-- Basic server-side form validation
-
-## Possible next steps
-
-- Add "remember me" with secure cookies
-- Add email verification on signup
-- Add rate limiting on login attempts
+ملفات PHP وSQLite القديمة لم تعد تدخل في عملية النشر، لأن Netlify لا يشغّل PHP مباشرة.
